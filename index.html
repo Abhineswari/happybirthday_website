@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11:11 – Every Wish Was You ❤️</title>
+<style>
+/* =============================================
+   BASE RESET & GLOBAL
+============================================= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; overflow-x: hidden; background: #fff; }
+#site { font-family: Georgia, serif; overflow-x: hidden; }
+
+/* =============================================
+   SCREEN SYSTEM — fade in/out
+============================================= */
+.screen {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.screen.active { display: flex; }
+.screen.visible { opacity: 1; }
+
+/* Era chapter pages scroll from top, not centered */
+.era-page {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0 4rem 0;
+  text-align: left;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.era-page.active { display: flex; }
+.era-page.visible { opacity: 1; }
+
+/* =============================================
+   PROGRESS BAR
+============================================= */
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 4px;
+  background: linear-gradient(90deg, #c8aaff, #f48fb1, #ffd700);
+  transition: width 0.5s; z-index: 9999;
+}
+
+/* =============================================
+   INTRO SCREEN
+============================================= */
+#s-intro { background: #0a0a1a; position: relative; overflow: hidden; }
+#stars-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.clock-display {
+  font-size: 4rem; font-weight: 300; color: #c8aaff;
+  letter-spacing: 0.2em; font-family: 'Courier New', monospace;
+  text-shadow: 0 0 30px #c8aaff88; opacity: 0; transition: opacity 1s;
+}
+.intro-text { color: white; font-size: 1.5rem; opacity: 0; margin-top: 1.5rem; line-height: 1.8; }
+.intro-sub { color: #c8aaff; font-size: 1rem; opacity: 0; margin-top: 1rem; line-height: 1.8; max-width: 500px; }
+.begin-btn {
+  margin-top: 2rem; padding: 0.8rem 2.5rem;
+  background: transparent; border: 2px solid #c8aaff;
+  color: #c8aaff; font-size: 1.1rem; border-radius: 50px;
+  cursor: pointer; opacity: 0; transition: all 0.3s;
+  letter-spacing: 0.1em; font-family: Georgia, serif;
+}
+.begin-btn:hover { background: #c8aaff22; transform: scale(1.05); }
+
+/* =============================================
+   SHARED CHAPTER STYLES
+============================================= */
+#s-ch2  { background: linear-gradient(135deg, #fff0f5 0%, #ffeaa7 50%, #dfe6e9 100%); }
+#s-ch4  { background: #0f0a1e; }
+#s-ch5  { background: linear-gradient(135deg, #fff9f0 0%, #ffecd2 100%); }
+#s-ch6  { background: linear-gradient(135deg, #e8eaf6 0%, #fce4ec 100%); }
+#s-ch7  { background: linear-gradient(135deg, #f3e5f5 0%, #e8f5e9 100%); }
+#s-ch8  { background: linear-gradient(135deg, #e0f7fa 0%, #e8eaf6 100%); }
+#s-ch9  { background: linear-gradient(135deg, #fff8e1 0%, #fce4ec 100%); }
+
+.ch-label { font-family: sans-serif; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.5; margin-bottom: 0.5rem; }
+.ch-title { font-size: 2rem; font-weight: bold; margin-bottom: 1.5rem; }
+.ch-body  { font-size: 1.1rem; line-height: 1.9; max-width: 600px; }
+
+.nav-btn {
+  margin-top: 2.5rem; padding: 0.75rem 2rem;
+  border: 2px solid currentColor; background: transparent;
+  border-radius: 50px; cursor: pointer; font-size: 1rem;
+  letter-spacing: 0.05em; transition: all 0.3s; font-family: Georgia, serif;
+}
+.nav-btn:hover { transform: scale(1.05); }
+.nav-btn-dark  { color: #c8aaff; }
+.nav-btn-dark:hover  { background: #c8aaff22; }
+.nav-btn-light { color: #7c3aed; }
+.nav-btn-light:hover { background: #7c3aed11; }
+.nav-btn-pink  { color: #d63384; }
+.nav-btn-pink:hover  { background: #d6338411; }
+
+/* Chapter 2 */
+.baby-emoji { font-size: 5rem; margin-bottom: 1rem; }
+.storybook-card { background: white; border-radius: 20px; padding: 2rem; max-width: 550px; box-shadow: 0 8px 30px #00000015; }
+.storybook-card .ch-body  { color: #5a3e6b; }
+.storybook-card .ch-title { color: #7c3aed; }
+
+/* Chapter 4 — confessions */
+#s-ch4 .ch-title { color: #c8aaff; }
+.confession-line { font-size: 1.3rem; color: white; opacity: 0; transition: opacity 1s; margin: 0.5rem 0; min-height: 2rem; }
+.confession-line.visible { opacity: 1; }
+.dots { color: #c8aaff; font-size: 1.5rem; }
+
+/* Chapter 5 — memories */
+.memory-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 0.8rem; max-width: 580px; width: 100%; margin: 1rem 0; }
+.mem-card { background: white; border-radius: 12px; padding: 1rem 0.8rem; box-shadow: 0 3px 12px #00000015; cursor: pointer; transition: transform 0.2s; text-align: center; }
+.mem-card:hover { transform: scale(1.05); }
+.mem-emoji   { font-size: 2rem; }
+.mem-caption { font-size: 0.75rem; color: #888; margin-top: 0.3rem; font-family: sans-serif; }
+.mem-story   { font-size: 0.85rem; color: #5a3e6b; margin-top: 0.4rem; font-family: sans-serif; line-height: 1.4; display: none; text-align: left; }
+.mem-card.open .mem-story { display: block; }
+.mem-card.open { background: #fdf0ff; }
+
+/* Chapter 6 — you cards */
+.you-cards { display: grid; grid-template-columns: repeat(2,1fr); gap: 0.8rem; max-width: 560px; width: 100%; margin: 1rem 0; }
+.you-card { background: white; border-radius: 14px; padding: 1rem; cursor: pointer; transition: all 0.3s; border: 2px solid transparent; box-shadow: 0 3px 10px #00000010; text-align: left; }
+.you-card:hover { border-color: #f48fb1; transform: translateY(-3px); }
+.you-front { font-size: 0.9rem; font-weight: bold; color: #7c3aed; font-family: sans-serif; }
+.you-back  { font-size: 0.85rem; color: #555; margin-top: 0.4rem; font-family: sans-serif; display: none; }
+.you-card.flipped .you-back { display: block; }
+.you-card.flipped { background: #fff0f8; border-color: #f48fb1; }
+
+/* Chapter 7 — dreams */
+.dream-list { list-style: none; max-width: 500px; text-align: left; margin: 1rem auto; }
+.dream-item { display: flex; align-items: flex-start; gap: 0.8rem; padding: 0.6rem 0; font-size: 1.05rem; color: #2c3e50; border-bottom: 1px solid #e0e0e0; font-family: sans-serif; }
+.dream-item:last-child { border: none; }
+.dream-heart { color: #e91e63; font-size: 1.2rem; }
+
+/* Chapter 8 — letter */
+.letter-box { background: white; border-radius: 20px; padding: 2rem; max-width: 560px; box-shadow: 0 8px 30px #00000015; text-align: left; width: 100%; }
+#letter-text { font-size: 1rem; line-height: 1.9; color: #4a3050; min-height: 150px; font-family: Georgia, serif; white-space: pre-wrap; }
+.letter-sig  { margin-top: 1.5rem; font-size: 1.1rem; color: #7c3aed; font-style: italic; }
+
+/* Finale */
+#stars-canvas2 { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.finale-line  { font-size: 1.4rem; color: white; opacity: 0; transition: opacity 1.2s; margin: 0.4rem 0; font-family: Georgia, serif; }
+.finale-line.lit  { opacity: 1; }
+.finale-heart { font-size: 3rem; opacity: 0; transition: opacity 1.5s; }
+.finale-heart.lit { opacity: 1; }
+
+/* =============================================
+   FLOATING PARTICLES
+============================================= */
+.float-heart { position: fixed; bottom: -50px; font-size: 1.5rem; animation: floatUp 4s ease-in forwards; pointer-events: none; z-index: 9999; }
+@keyframes floatUp { 0%{bottom:-50px;opacity:1} 100%{bottom:100vh;opacity:0} }
+.petal { position: fixed; top: -20px; font-size: 1.2rem; animation: petalFall 5s linear forwards; pointer-events: none; z-index: 9998; }
+@keyframes petalFall { 0%{top:-20px;opacity:1} 100%{top:100vh;opacity:0.3} }
+
+/* =============================================
+   ★ SCREEN 3 — GROWING UP (redesigned)
+============================================= */
+#s-ch3 {
+  background: linear-gradient(160deg, #fdf6ff 0%, #e8f5e9 50%, #e3f2fd 100%);
+  justify-content: flex-start;
+  padding-top: 5rem;
+  padding-bottom: 4rem;
+}
+.ch3-header { text-align: center; margin-bottom: 2.5rem; }
+.ch3-header .ch-label { color: #666; }
+.ch3-header .ch-title { color: #2e7d32; font-size: 2.2rem; margin-bottom: 0.4rem; }
+.ch3-header .ch3-sub  { font-family: sans-serif; font-size: 1rem; color: #777; }
+
+/* 2×2 grid */
+.era-grid-new {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Each era card */
+.era-card-new {
+  background: white;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 6px 28px rgba(0,0,0,0.10);
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(.22,.68,0,1.2), box-shadow 0.28s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.era-card-new:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.18);
+}
+.era-card-new:hover .era-img-overlay { opacity: 1; }
+.era-card-new:hover .era-arrow { right: 14px; }
+
+/* Cover image area */
+.era-img-wrap {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+.era-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+.era-card-new:hover .era-img-wrap img { transform: scale(1.06); }
+
+/* Soft color overlay on hover */
+.era-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.28) 100%);
+  opacity: 0.6;
+  transition: opacity 0.3s;
+}
+
+/* Text section */
+.era-card-body {
+  padding: 1rem 1.1rem 1.2rem;
+  flex: 1;
+  position: relative;
+}
+.era-card-title {
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: bold;
+  color: #2d2d2d;
+  margin-bottom: 0.25rem;
+}
+.era-card-desc {
+  font-family: sans-serif;
+  font-size: 0.78rem;
+  color: #888;
+}
+/* Arrow hint */
+.era-arrow {
+  position: absolute;
+  bottom: 1rem; right: 18px;
+  font-size: 1rem;
+  color: #bbb;
+  transition: right 0.25s, color 0.25s;
+}
+.era-card-new:hover .era-arrow { color: #7c3aed; }
+
+/* =============================================
+   ★ ERA CHAPTER PAGES (full-screen)
+============================================= */
+
+/* Sticky back button */
+.era-back-btn {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  padding: 0.9rem 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: white;
+  background: rgba(0,0,0,0.28);
+  transition: background 0.2s;
+  letter-spacing: 0.03em;
+}
+.era-back-btn:hover { background: rgba(0,0,0,0.45); }
+.era-back-btn svg { flex-shrink: 0; }
+
+/* Hero image */
+.era-hero {
+  width: 100%;
+  height: 55vh;
+  min-height: 280px;
+  max-height: 520px;
+  position: relative;
+  overflow: hidden;
+}
+.era-hero img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.era-hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.55) 100%);
+}
+.era-hero-text {
+  position: absolute;
+  bottom: 2rem; left: 2rem; right: 2rem;
+  color: white;
+}
+.era-hero-label {
+  font-family: sans-serif; font-size: 0.75rem;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  opacity: 0.8; margin-bottom: 0.4rem;
+}
+.era-hero-title {
+  font-size: clamp(1.6rem, 5vw, 2.8rem);
+  font-weight: bold;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+  line-height: 1.2;
+}
+
+/* Content container */
+.era-content {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+/* Story text */
+.era-story {
+  font-size: 1.08rem;
+  line-height: 1.95;
+  color: #3a2d4a;
+  margin-bottom: 2.5rem;
+  font-family: Georgia, serif;
+}
+.era-story p { margin-bottom: 1rem; }
+
+/* Section label inside chapter */
+.era-section-label {
+  font-family: sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #aaa;
+  margin-bottom: 1rem;
+}
+
+/* Photo gallery */
+.era-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 2.5rem;
+}
+.era-gallery-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s;
+  display: block;
+  /* slide-up on scroll */
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.25s;
+}
+.era-gallery-img.in-view { opacity: 1; transform: translateY(0); }
+.era-gallery-img:hover { transform: scale(1.03) translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+
+/* Video cards */
+.era-video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.2rem;
+  margin-bottom: 2.5rem;
+}
+.era-video-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.10);
+}
+.era-video-card video {
+  width: 100%; display: block;
+  border-radius: 16px 16px 0 0;
+}
+.era-video-caption {
+  padding: 0.7rem 1rem;
+  font-family: sans-serif;
+  font-size: 0.83rem;
+  color: #666;
+  line-height: 1.4;
+}
+
+/* Bottom navigation */
+.era-bottom-nav {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 2rem 1.5rem;
+  width: 100%;
+}
+.era-nav-btn {
+  padding: 0.8rem 2rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  transition: all 0.28s;
+  border: 2px solid;
+}
+.era-nav-btn.primary {
+  background: #7c3aed;
+  color: white;
+  border-color: #7c3aed;
+  box-shadow: 0 4px 18px rgba(124,58,237,0.3);
+}
+.era-nav-btn.primary:hover { background: #6d28d9; transform: translateY(-2px); }
+.era-nav-btn.secondary { color: #7c3aed; border-color: #7c3aed; background: transparent; }
+.era-nav-btn.secondary:hover { background: #7c3aed11; transform: translateY(-2px); }
+
+/* =============================================
+   LIGHTBOX
+============================================= */
+#lightbox {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.88);
+  backdrop-filter: blur(8px);
+  z-index: 10000;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+#lightbox.open { display: flex; }
+#lightbox img {
+  max-width: 92vw;
+  max-height: 80vh;
+  border-radius: 12px;
+  object-fit: contain;
+  box-shadow: 0 0 60px rgba(0,0,0,0.6);
+  user-select: none;
+}
+.lb-close {
+  position: absolute; top: 1.2rem; right: 1.4rem;
+  color: white; font-size: 2rem; cursor: pointer;
+  line-height: 1; background: rgba(255,255,255,0.12);
+  border: none; border-radius: 50%; width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.lb-close:hover { background: rgba(255,255,255,0.25); }
+.lb-arrow {
+  position: absolute; top: 50%;
+  transform: translateY(-50%);
+  color: white; font-size: 2rem; cursor: pointer;
+  background: rgba(255,255,255,0.12); border: none;
+  border-radius: 50%; width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.lb-arrow:hover { background: rgba(255,255,255,0.28); }
+.lb-prev { left: 1rem; }
+.lb-next { right: 1rem; }
+.lb-counter {
+  position: absolute; bottom: 1.2rem;
+  color: rgba(255,255,255,0.7); font-family: sans-serif; font-size: 0.85rem;
+}
+
+/* =============================================
+   ERA PAGE BACKGROUNDS
+============================================= */
+#era-1 { background: linear-gradient(160deg, #fff8f0 0%, #fce4ec 100%); }
+#era-2 { background: linear-gradient(160deg, #fffde7 0%, #e8f5e9 100%); }
+#era-3 { background: linear-gradient(160deg, #f3e5f5 0%, #e8eaf6 100%); }
+#era-4 { background: linear-gradient(160deg, #e0f7fa 0%, #f3e5f5 100%); }
+
+/* =============================================
+   RESPONSIVE
+============================================= */
+@media (max-width: 560px) {
+  .clock-display   { font-size: 2.5rem; }
+  .era-grid-new    { grid-template-columns: 1fr; gap: 1rem; }
+  .era-img-wrap    { height: 150px; }
+  .memory-grid     { grid-template-columns: repeat(2,1fr); }
+  .you-cards       { grid-template-columns: 1fr; }
+  .era-hero        { height: 40vh; }
+  .era-gallery     { grid-template-columns: repeat(2,1fr); }
+  .era-video-grid  { grid-template-columns: 1fr; }
+  .lb-arrow        { width: 36px; height: 36px; font-size: 1.4rem; }
+}
+</style>
+</head>
+<body>
+<div id="site">
+
+  <!-- GLOBAL PROGRESS BAR -->
+  <div class="progress-bar" id="pbar" style="width:10%"></div>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" role="dialog" aria-modal="true">
+    <button class="lb-close" onclick="closeLightbox()" aria-label="Close">✕</button>
+    <button class="lb-arrow lb-prev" onclick="lbStep(-1)" aria-label="Previous">‹</button>
+    <img id="lb-img" src="" alt="Gallery photo">
+    <button class="lb-arrow lb-next" onclick="lbStep(1)" aria-label="Next">›</button>
+    <div class="lb-counter" id="lb-counter"></div>
+  </div>
+
+  <!-- ==========================================
+       SCREEN 1 — INTRO (unchanged)
+  =========================================== -->
+  <div class="screen" id="s-intro" style="background:#0a0a1a;position:relative;overflow:hidden;">
+    <canvas id="stars-canvas"></canvas>
+    <div style="position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;">
+      <div class="clock-display" id="clock-disp">11:08</div>
+      <div class="intro-text"  id="intro-t1">Hello, my 11:11 wish. ❤️</div>
+      <div class="intro-sub"   id="intro-t2">Every time I saw 11:11, I wished for you.<br>Today, every one of those wishes has become this little journey.</div>
+      <button class="begin-btn" id="begin-btn" onclick="goTo(2)">✨ Begin</button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       SCREEN 2 — ONCE UPON A TIME (unchanged)
+  =========================================== -->
+  <div class="screen" id="s-ch2">
+    <div class="storybook-card">
+      <div class="ch-label">Chapter 1</div>
+      <div class="baby-emoji">👶</div>
+      <div class="ch-title">Once Upon a Time…</div>
+      <div class="ch-body">✨Every beautiful story begins with the words **Once Upon a Time**.
+
+For our family that was exactly how our story began.
+
+Three years before I was born a little girl came into our lives. She did not know it then but she had already become one of the greatest blessings our family would ever receive.
+
+With her tiny hands her tiny feet and her innocent smile she filled our home with a love we never knew we needed. She was not just another child in the family. She became the beginning of countless beautiful memories and endless love.
+
+Three years later my own story began.
+
+I was born into a world where you were already waiting for me. I did not just gain an elder sister. I gained my first friend my biggest supporter my silent protector and the person who became my wings whenever I forgot how to fly.
+
+People say sisters are angels who lift us to our feet when our wings forget how to fly. You have been that angel for me in more ways than you will ever know.
+
+Even today I often wonder how someone with such tiny hands and little feet could carry so much strength so much love and so many responsibilities. Through every challenge you stood beside our family with courage and love. You carried more than anyone realized yet you never stopped caring for the people around you.
+
+Thank you for being the heart of so many of our happiest memories. Thank you for standing strong when life was not easy. Thank you for teaching me what love kindness and resilience truly look like.
+
+Our family story began with you. My story became more beautiful because you were already a part of it.
+
+Happy Birthday to my forever angel. ❤️
+</div>
+      <br>
+      <div class="ch-body" style="color:#888;font-size:0.95rem;">She had the tiniest hands, the loudest cry, and somehow — she already owned all our hearts. 🌸</div>
+      <button class="nav-btn nav-btn-light" onclick="goTo(3);spawnPetals()">Keep going →</button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       SCREEN 3 — GROWING UP (redesigned)
+  =========================================== -->
+  <div class="screen" id="s-ch3" style="justify-content:flex-start;padding-top:5rem;padding-bottom:4rem;">
+    <div class="ch3-header">
+      <div class="ch-label" style="color:#666;">Chapter 2</div>
+      <div class="ch-title" style="color:#2e7d32;font-size:2.2rem;">Growing Up 🌱</div>
+      <div class="ch3-sub" style="font-family:sans-serif;font-size:1rem;color:#777;">Every era of you was beautiful. Tap to explore.</div>
+    </div>
+
+    <div class="era-grid-new">
+
+      <!-- Card 1 — Tiny Human -->
+      <div class="era-card-new" onclick="openEraPage('era-1')">
+        <div class="era-img-wrap">
+          <!-- ✏️ Replace src with your actual baby photo -->
+          <img src="tiny2.jpeg" alt="Tiny Human" loading="lazy">
+          <div class="era-img-overlay"></div>
+        </div>
+        <div class="era-card-body">
+          <div class="era-card-title">Tiny Human 👶</div>
+          <div class="era-card-desc">The beginning of everything</div>
+          <span class="era-arrow">→</span>
+        </div>
+      </div>
+
+      <!-- Card 2 — Mischief Era -->
+      <div class="era-card-new" onclick="openEraPage('era-2')">
+        <div class="era-img-wrap">
+          <!-- ✏️ Replace src with a childhood photo -->
+          <img src="1png.jpeg" alt="Mischief Era" loading="lazy">
+          <div class="era-img-overlay"></div>
+        </div>
+        <div class="era-card-body">
+          <div class="era-card-title">The Mischief Era 😂</div>
+          <div class="era-card-desc">School days &amp; unforgettable adventures</div>
+          <span class="era-arrow">→</span>
+        </div>
+      </div>
+
+      <!-- Card 3 — Beautiful Soul -->
+      <div class="era-card-new" onclick="openEraPage('era-3')">
+        <div class="era-img-wrap">
+          <!-- ✏️ Replace src with a portrait photo -->
+          <img src="soul.png" alt="Beautiful Soul" loading="lazy">
+          <div class="era-img-overlay"></div>
+        </div>
+        <div class="era-card-body">
+          <div class="era-card-title">Beautiful Soul 🌸</div>
+          <div class="era-card-desc">The heart everyone loves</div>
+          <span class="era-arrow">→</span>
+        </div>
+      </div>
+
+      <!-- Card 4 — Woman You're Becoming -->
+      <div class="era-card-new" onclick="openEraPage('era-4')">
+        <div class="era-img-wrap">
+          <!-- ✏️ Replace src with a recent photo -->
+          <img src="woman.jpeg" alt="The Woman You Are Becoming" loading="lazy">
+          <div class="era-img-overlay"></div>
+        </div>
+        <div class="era-card-body">
+          <div class="era-card-title">The Woman You Are Becoming ✨</div>
+          <div class="era-card-desc">Your journey continues</div>
+          <span class="era-arrow">→</span>
+        </div>
+      </div>
+
+    </div><!-- /era-grid-new -->
+  </div>
+
+  <!-- ==========================================
+       ERA PAGE 1 — TINY HUMAN
+  =========================================== -->
+  <div class="era-page" id="era-1">
+
+    <button class="era-back-btn" onclick="closeEraPage('era-1')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to Growing Up
+    </button>
+
+    <div class="era-hero">
+      <!-- ✏️ Replace with your baby hero photo -->
+      <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=1200&q=85" alt="Tiny Human hero">
+      <div class="era-hero-overlay"></div>
+      <div class="era-hero-text">
+        <div class="era-hero-label">Era One</div>
+        <div class="era-hero-title">Tiny Human 👶</div>
+      </div>
+    </div>
+
+    <div class="era-content">
+      <div class="era-story">
+        <p>You were never an ordinary little girl.
+
+Long before there were school books or homework there was something much more special. There was your curiosity.
+
+Even before UKG you did not always have your own books. You would happily borrow someone else's and somehow still learn everything. It never mattered what you had because your greatest gift was your eagerness to learn.
+
+Before most children could speak clearly you were already introducing yourself to the world. You would proudly point to every part of your face and say **Head Nose Eyes Lips** with the biggest smile. You even memorized the pledge and confidently recited **All Indians are my brothers and sisters** while everyone around you watched in amazement.
+
+You were tiny but your confidence filled every room.
+
+You danced whenever music played. Sometimes there was not even music and you danced anyway. Every expression on your face told a story. Every smile made people smile back.
+
+Everyone adored you because you carried so much life in such a tiny little body.
+
+Looking at your childhood photos now I still wonder how someone so small could hold so much intelligence so much confidence and so much happiness all at once.
+
+You truly were the tiniest little human with the biggest spark.
+</p>
+        <!-- ✏️ Add more paragraphs about her babyhood here -->
+      </div>
+
+      <div class="era-section-label">Memories 📸</div>
+      <div class="era-gallery" data-gallery="g1">
+        <!-- ✏️ Replace these src values with your actual baby photos -->
+        <img class="era-gallery-img" src="tiny1.jpeg" alt="Baby memory 1" onclick="openLightbox('g1',0)">
+        <img class="era-gallery-img" src="tiny2.jpeg" alt="Baby memory 2" onclick="openLightbox('g1',1)">
+        <img class="era-gallery-img" src="tiny3.jpeg" alt="Baby memory 3" onclick="openLightbox('g1',2)">
+        <img class="era-gallery-img" src="tiny4.jpeg" alt="Baby memory 4" onclick="openLightbox('g1',3)">
+      </div>
+
+      <div class="era-section-label">Videos 🎬</div>
+      <div class="era-video-grid">
+        <!-- ✏️ Replace src with your actual MP4 video path -->
+        <div class="era-video-card">
+          <video controls preload="metadata">
+            <source src="video1.mp4" type="video/mp4">
+            <p style="padding:1rem;color:#888;font-family:sans-serif;font-size:0.85rem;">Add your video file path here.</p>
+          </video>
+          <div class="era-video-caption">✏️ The cutesttttt</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="era-bottom-nav">
+      <button class="era-nav-btn secondary" onclick="closeEraPage('era-1')">← Back to Growing Up</button>
+      <button class="era-nav-btn primary"   onclick="switchEraPage('era-1','era-2')">Next: The Mischief Era →</button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       ERA PAGE 2 — MISCHIEF ERA
+  =========================================== -->
+  <div class="era-page" id="era-2">
+
+    <button class="era-back-btn" onclick="closeEraPage('era-2')" style="background:rgba(255,180,0,0.25);color:#5a3a00;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to Growing Up
+    </button>
+
+    <div class="era-hero">
+      <!-- ✏️ Replace with your mischief/childhood photo -->
+      <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=1200&q=85" alt="Mischief Era hero">
+      <div class="era-hero-overlay" style="background:linear-gradient(180deg,rgba(0,0,0,0.02) 0%,rgba(80,40,0,0.55) 100%);"></div>
+      <div class="era-hero-text">
+        <div class="era-hero-label">Era Two</div>
+        <div class="era-hero-title">The Mischief Era 😂</div>
+      </div>
+    </div>
+
+    <div class="era-content">
+      <div class="era-story">
+        <p>If childhood had a definition it would probably look a lot like us.
+
+We did not just make memories. We created adventures.
+
+There was the unforgettable day when we came up with the brilliant plan of pretending that I had fainted. The mission was simple. Convince Amma that Pullamma Avva had beaten me so badly that I collapsed. Looking back it sounds completely ridiculous but at the time we thought we deserved an award for our acting.
+
+Then there was our legendary friend group. You Me Sushmitha and Pavani.
+
+Every Monday through Saturday we carefully saved our pocket money. On Sunday we transformed our little village into our own version of **Krishnamareddy Palli Got Talent** long before talent shows became popular. We bought snacks with the money we collected and proudly handed them out as prizes after every performance.
+
+You were always one hundred percent biased.
+
+No matter what happened you somehow made sure I walked away with extra snacks. Poor Pavani never really stood a chance. I still feel a little guilty about that.
+
+You also had a dramatic side that belonged in the movies. One day after being punished at school for something you did not even do you became so heartbroken that you wanted to make the principal feel guilty forever. Thankfully it remained one of those unforgettable childhood emotions that we can smile about today.
+
+Even as a child your talents shined brightly. You stepped onto the stage of Champion on ETV and won. That was only the beginning because wherever you went people noticed something special about you.
+
+Our childhood was noisy messy dramatic and wonderfully unforgettable.
+
+I would not change a single moment of it.
+</p>
+        <!-- ✏️ Add your own funny school-day memories here -->
+      </div>
+
+      <div class="era-section-label">Funny Memories 😄</div>
+      <div class="era-gallery" data-gallery="g2">
+        <!-- ✏️ Replace with actual childhood photos -->
+        <img class="era-gallery-img" src="1.jpeg" alt="Mischief 1" onclick="openLightbox('g2',0)">
+        <img class="era-gallery-img" src="2.jpeg" alt="Mischief 2" onclick="openLightbox('g2',1)">
+        <img class="era-gallery-img" src="3.jpeg" alt="Mischief 3" onclick="openLightbox('g2',2)">
+        <img class="era-gallery-img" src="14.jpeg" alt="Mischief 4" onclick="openLightbox('g2',3)">
+      </div>
+
+      <div class="era-section-label">Videos 🎬</div>
+      <div class="era-video-grid">
+        <!-- ✏️ Replace src with your actual MP4 video path -->
+        <div class="era-video-card">
+          <video controls preload="metadata">
+            <source src="video3.mp4" type="video/mp4">
+            <p style="padding:1rem;color:#888;font-family:sans-serif;font-size:0.85rem;">Add your video file path here.</p>
+          </video>
+          <div class="era-video-caption">✏️ I was dying out of breath</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="era-bottom-nav">
+      <button class="era-nav-btn secondary" onclick="switchEraPage('era-2','era-1')">← Tiny Human</button>
+      <button class="era-nav-btn primary"   onclick="switchEraPage('era-2','era-3')">Next: Beautiful Soul →</button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       ERA PAGE 3 — BEAUTIFUL SOUL
+  =========================================== -->
+  <div class="era-page" id="era-3">
+
+    <button class="era-back-btn" onclick="closeEraPage('era-3')" style="background:rgba(156,39,176,0.22);color:#fff;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to Growing Up
+    </button>
+
+    <div class="era-hero">
+      <!-- ✏️ Replace with a smiling portrait -->
+      <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=1200&q=85" alt="Beautiful Soul hero">
+      <div class="era-hero-overlay" style="background:linear-gradient(180deg,rgba(0,0,0,0.05) 0%,rgba(60,0,80,0.55) 100%);"></div>
+      <div class="era-hero-text">
+        <div class="era-hero-label">Era Three</div>
+        <div class="era-hero-title">Beautiful Soul 🌸</div>
+      </div>
+    </div>
+
+    <div class="era-content">
+      <div class="era-story">
+        <p>Growing older never changed the best parts of you.
+
+You have always been beautiful not only because of your smile but because of your heart.
+
+One memory has stayed with me forever.
+
+One day a shopkeeper accidentally gave us more chocolates than we had paid for. I was secretly excited because who would not want extra chocolates.
+
+You noticed the mistake.
+
+After school you quietly walked back to the shop and returned every single one of them.
+
+At that moment I was disappointed because I wanted the chocolates.
+
+Today I understand that what I witnessed was something much sweeter.
+
+Integrity.
+
+That is who you have always been.
+
+Your heart has always found its way to people who needed kindness the most. You have always wanted to help those who had less. You have always believed that even small acts of kindness can change someone's day.
+
+Even after you started earning you never once made me feel guilty for asking you for something. You gave with love because making your family happy made you happy too.
+
+Kindness has never been something you tried to become.
+
+It has always been who you are.
+
+That is your greatest beauty and nothing in this world could ever replace it.
+Somewhere along the way, without anyone really noticing, you grew into the most beautiful soul. Kind in the way that doesn't need an audience. Thoughtful in ways you never even take credit for.</p>
+        <p>You became someone I genuinely admire. Not just as a sister but as a person. College, new friendships, new versions of yourself you handled every transition with a grace that still surprises me.</p>
+        <!-- ✏️ Add your own words about her beauty, kindness, college life here -->
+      </div>
+
+      <div class="era-section-label">Portraits &amp; Friends 🌷</div>
+      <div class="era-gallery" data-gallery="g3">
+        <!-- ✏️ Replace with college / friend photos -->
+        <img class="era-gallery-img" src="4.jpeg" alt="Beautiful Soul 1" onclick="openLightbox('g3',0)">
+        <img class="era-gallery-img" src="9.png" alt="Beautiful Soul 2" onclick="openLightbox('g3',1)">
+        <img class="era-gallery-img" src="6.jpeg" alt="Beautiful Soul 3" onclick="openLightbox('g3',2)">
+        <img class="era-gallery-img" src="7.jpeg" alt="Beautiful Soul 4" onclick="openLightbox('g3',3)">
+      </div>
+
+      <div class="era-section-label">Videos 🎬</div>
+      <div class="era-video-grid">
+        <!-- ✏️ Replace with your actual MP4 video -->
+        <div class="era-video-card">
+          <video controls preload="metadata">
+            <source src="video2.mp4" type="video/mp4">
+            <p style="padding:1rem;color:#888;font-family:sans-serif;font-size:0.85rem;">Add your video file path here.</p>
+          </video>
+          <div class="era-video-caption">✏️ happy moments</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="era-bottom-nav">
+      <button class="era-nav-btn secondary" onclick="switchEraPage('era-3','era-2')">← Mischief Era</button>
+      <button class="era-nav-btn primary"   onclick="switchEraPage('era-3','era-4')">Next: The Woman You Are Becoming →</button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       ERA PAGE 4 — THE WOMAN YOU ARE BECOMING
+  =========================================== -->
+  <div class="era-page" id="era-4">
+
+    <button class="era-back-btn" onclick="closeEraPage('era-4')" style="background:rgba(0,150,180,0.22);color:#fff;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to Growing Up
+    </button>
+
+    <div class="era-hero">
+      <!-- ✏️ Replace with her best recent photo -->
+      <img src="https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=1200&q=85" alt="Woman You Are Becoming hero">
+      <div class="era-hero-overlay" style="background:linear-gradient(180deg,rgba(0,0,0,0.05) 0%,rgba(0,60,80,0.55) 100%);"></div>
+      <div class="era-hero-text">
+        <div class="era-hero-label">Era Four</div>
+        <div class="era-hero-title">The Woman You Are Becoming ✨</div>
+      </div>
+    </div>
+
+    <div class="era-content">
+      <div class="era-story">
+        <p>And now, here she is. The woman you are becoming — and honestly? She's extraordinary.</p>
+        <p>You've seen Korea. You've stood under Abu Dhabi skies. You've grown in ways you probably haven't fully recognised yet. But I see it. Every single day, I see it in you.</p>
+        <p>You are not becoming someone great. You already are. And watching your journey continues to be one of the greatest privileges of my life.There is one little girl I always remember.
+
+She sat on the steps outside our house every single day after school.
+
+She finished her homework.
+
+Then she waited.
+
+She waited for Amma to come home.
+
+She would not wander away.
+
+She would not leave those steps.
+
+She simply waited because being close to her mother meant everything to her.
+
+Life has taken you so much farther than those little steps ever could.
+
+The same little girl who never wanted to leave Amma now crossed oceans. You lived in Korea. Today you are building your own life in Abu Dhabi. So much has changed. Now we meet more often through video calls than across the dining table.
+
+Sometimes I see you doubting yourself.
+
+Sometimes I see you questioning your worth because of people who never deserved your kindness in the first place.
+
+Whenever that happens I wish I could introduce you to your younger self.
+
+She was fearless.
+
+She was confident.
+
+She walked into every room believing she belonged there.
+
+That girl is still inside you.
+
+She has never disappeared.
+
+She is simply waiting for you to believe in her again.
+
+Time has changed your address.
+
+It has changed your responsibilities.
+
+It has changed the places you call home.
+
+But it has never changed your heart.
+
+You still love your family with everything you have.
+
+You still choose kindness even when the world does not deserve it.
+
+You still believe in God with all your heart.
+
+And I truly believe that your faith will continue to guide you toward every blessing that has your name written on it.
+
+Never forget who you are.
+
+You have always been extraordinary.
+
+You still are.
+</p>
+        <!-- ✏️ Add your own words — her travels, achievements, who she's become -->
+      </div>
+
+      <!-- Travel section -->
+      <div class="era-section-label">Adventures &amp; Travels 🌍</div>
+      <div class="era-gallery" data-gallery="g4a">
+        <!-- ✏️ Replace with Korea, Abu Dhabi, travel photos -->
+        <img class="era-gallery-img" src="8.png" alt="Korea" onclick="openLightbox('g4a',0)">
+        <img class="era-gallery-img" src="9.jpeg" alt="Abu Dhabi" onclick="openLightbox('g4a',1)">
+        <img class="era-gallery-img" src="10.jpeg" alt="Travel" onclick="openLightbox('g4a',2)">
+      </div>
+
+      <!-- Family section -->
+      <div class="era-section-label" style="margin-top:1rem;">Family &amp; Heart 💕</div>
+      <div class="era-gallery" data-gallery="g4b">
+        <!-- ✏️ Replace with family photos -->
+        <img class="era-gallery-img" src="12.jpeg" alt="Family 1" onclick="openLightbox('g4b',0)">
+        <img class="era-gallery-img" src="13.jpeg" alt="Family 2" onclick="openLightbox('g4b',1)">
+      </div>
+
+      <!-- Videos -->
+      <div class="era-section-label" style="margin-top:1rem;">Videos 🎬</div>
+      <div class="era-video-grid">
+        <!-- ✏️ Replace with actual MP4 video paths -->
+        <div class="era-video-card">
+          <video controls preload="metadata">
+            <source src="video4.mp4" type="video/mp4">
+            <p style="padding:1rem;color:#888;font-family:sans-serif;font-size:0.85rem;">Add your video file path here.</p>
+          </video>
+          <div class="era-video-caption">✏️ A recent favourite moment together.</div>
+        </div>
+        <div class="era-video-card">
+          <video controls preload="metadata">
+            <source src="video5.mp4" type="video/mp4">
+            <p style="padding:1rem;color:#888;font-family:sans-serif;font-size:0.85rem;">Add your video file path here.</p>
+          </video>
+          <div class="era-video-caption">✏️ congratulationssss</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="era-bottom-nav">
+      <button class="era-nav-btn secondary" onclick="switchEraPage('era-4','era-3')">← Beautiful Soul</button>
+      <button class="era-nav-btn primary"   onclick="closeEraPageAndContinue('era-4')">Continue the journey →</button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       SCREEN 4 — THINGS I NEVER THANKED YOU FOR
+=========================================== -->
+<div class="screen" id="s-ch4">
+  <div style="position:relative;z-index:5;text-align:center;max-width:650px;">
+
+    <div class="ch-label" style="color:#c8aaff88;">
+      Chapter 3
+    </div>
+
+    <div class="ch-title" style="color:#c8aaff;font-size:1.8rem;">
+      Things I Never Thanked You For ❤️
+    </div>
+
+    <div style="font-family:sans-serif;font-size:1rem;color:#d8c7ff;margin-top:.5rem;margin-bottom:2rem;">
+      Some thank yous stay in our hearts for years.
+      Today I finally want to say them.
+    </div>
+
+    <div id="confessions-box" style="margin:1.5rem 0;min-height:360px;">
+
+      <div class="confession-line" id="c0">
+        Thank you for every hidden snack you secretly saved for me.
+      </div>
+
+      <div class="confession-line dots" id="c1">
+        · · ·
+      </div>
+
+      <div class="confession-line" id="c2">
+        Thank you for being my constant support through every phase of life.
+      </div>
+
+      <div class="confession-line" id="c3">
+        Even when I doubted myself you never doubted me.
+      </div>
+
+      <div class="confession-line dots" id="c4">
+        · · ·
+      </div>
+
+      <div class="confession-line" id="c5">
+        Thank you for always taking my side even when you did not have to.
+      </div>
+
+      <div class="confession-line" id="c6">
+        Knowing you were beside me made everything feel easier.
+      </div>
+
+      <div class="confession-line dots" id="c7">
+        · · ·
+      </div>
+
+      <div class="confession-line" id="c8">
+        Thank you for choosing me as your best friend.
+      </div>
+
+      <div class="confession-line" id="c9">
+        Out of everyone in this world you chose me.
+      </div>
+
+      <div class="confession-line dots">
+        · · ·
+      </div>
+
+      <div class="confession-line">
+        Thank you for choosing me as your little sister.
+      </div>
+
+      <div class="confession-line">
+        If I could choose again I would still choose you every single time.
+      </div>
+
+      <div class="confession-line dots">
+        · · ·
+      </div>
+
+      <div class="confession-line">
+        Thank you for every hug that made me feel safe.
+      </div>
+
+      <div class="confession-line">
+        Thank you for every smile that made my bad days better.
+      </div>
+
+      <div class="confession-line dots">
+        · · ·
+      </div>
+
+      <div class="confession-line">
+        Thank you for your kindness.
+      </div>
+
+      <div class="confession-line">
+        Thank you for your patience.
+      </div>
+
+      <div class="confession-line">
+        Thank you for loving me even when I was difficult to handle.
+      </div>
+
+      <div class="confession-line dots">
+        · · ·
+      </div>
+
+      <div class="confession-line">
+        I do not think I will ever be loved the way you have loved me.
+      </div>
+
+      <div class="confession-line">
+        That kind of love is rare.
+      </div>
+
+      <div class="confession-line dots">
+        · · ·
+      </div>
+
+      <div class="confession-line">
+        Thank you for staying beside me even though I sometimes feel I have nothing great to offer you in return.
+      </div>
+
+      <div class="confession-line">
+        Your love has never asked for anything back.
+      </div>
+
+      <div class="confession-line dots">
+        · · ·
+      </div>
+
+      <div class="confession-line">
+        So today I just want to say...
+      </div>
+
+      <div class="confession-line" style="color:#f48fb1;font-size:1.5rem;font-weight:600;">
+        A heartfelt pure
+      </div>
+
+      <div class="confession-line" style="color:#ffd6e7;font-size:1.9rem;font-weight:700;">
+        Thank You ❤️
+      </div>
+
+      <div class="confession-line" style="color:#ffd6e7;font-size:1.4rem;">
+        I love you more 
+      </div>
+
+    </div>
+
+    <button class="nav-btn nav-btn-dark" onclick="goTo(5)">
+      Our Favorite Memories →
+    </button>
+
+  </div>
+</div>
+
+  <!-- ==========================================
+       SCREEN 5 — MEMORIES (unchanged)
+  =========================================== -->
+  <div class="screen" id="s-ch5">
+    <div style="max-width:600px;width:100%;">
+      <div class="ch-label" style="color:#a0522d;">Chapter 4</div>
+      <div class="ch-title" style="color:#7c3aed;">Our Memories 📸</div>
+      <div style="font-family:sans-serif;font-size:0.9rem;color:#888;margin-bottom:1rem;">There's no segregation for memories, they are just memories — Tap a memory to reveal the story behind it</div>
+      <div class="memory-grid">
+
+  <div class="mem-card" onclick="toggleMem(this)">
+    <div class="mem-emoji">🏫</div>
+    <div class="mem-caption">The day you taught me courage</div>
+    <div class="mem-story">
+      I still remember the day you came home after being punished for something you never did. You were hurt and upset and said you wanted to do something that would make everyone realize the truth. I was so scared that I said I would come with you because I could never imagine a world without you. Then you reminded me that we had Amma and Nana to live for. Looking back I realize that even in your hardest moments you still found the strength to protect me.
+    </div>
+  </div>
+
+  <div class="mem-card" onclick="toggleMem(this)">
+    <div class="mem-emoji">🏠</div>
+    <div class="mem-caption">The first time home felt empty</div>
+    <div class="mem-story">
+      The day you left for your IIT hostel in Vijayawada I honestly thought I would be completely fine. I was even upset because Amma and Nana took only you and left me at home. But the next morning I woke up and everything felt different. The house was so quiet. I did not know what to do without you. That was the first time I truly realized that home was never just a place. Home was wherever you were.
+    </div>
+  </div>
+
+  <div class="mem-card" onclick="toggleMem(this)">
+    <div class="mem-emoji">🎁</div>
+    <div class="mem-caption">The first gift</div>
+    <div class="mem-story">
+      I still remember the first thing you ever bought me with your own salary after moving to Korea. It was just a pair of earphones. I literally ran all the way back to my PG to collect the Amazon parcel because I was so excited. Since then you have gifted me an iPad, a MacBook, gold, and so many beautiful things. But somehow nothing has ever felt as special as those very first earphones. They were not just a gift. They were your first hard earned blessing for me.
+    </div>
+  </div>
+
+  <div class="mem-card" onclick="toggleMem(this)">
+    <div class="mem-emoji">📞</div>
+    <div class="mem-caption">Our endless video calls</div>
+    <div class="mem-story">
+      Some of my favorite memories are not from trips or celebrations. They are from our video calls. We discuss family dramas, political dramas, movies, spirituality, and everything happening in our lives. We laugh together, complain together, and comfort each other. Somehow every call ends with both of us feeling a little lighter.
+    </div>
+  </div>
+
+  <div class="mem-card" onclick="toggleMem(this)">
+    <div class="mem-emoji">✈️</div>
+    <div class="mem-caption">The Abu Dhabi call</div>
+    <div class="mem-story">
+      The day you told me you got your job in Abu Dhabi is still one of the happiest moments of my life. Knowing that you became the highest paid person in our entire bloodline felt unbelievable. It was not just your achievement. It felt like our family's victory. I have never been prouder of anyone than I was of you that day.
+    </div>
+  </div>
+
+  <div class="mem-card" onclick="toggleMem(this)">
+    <div class="mem-emoji">🛫</div>
+    <div class="mem-caption">The airport goodbyes</div>
+    <div class="mem-story">
+      There is one place I have never liked since you moved abroad. Kempegowda Airport. Every time we stood there I knew another goodbye was waiting. Watching you disappear through the departure gate never became easier. I always wished time would slow down just a little longer. To everyone else it is just an airport. To me it became the place that kept taking my sister away.
+    </div>
+  </div>
+
+</div>
+      <button class="nav-btn nav-btn-pink" onclick="goTo(6)">The things that make you, you →</button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       SCREEN 6 — THINGS THAT MAKE YOU, YOU (unchanged)
+  =========================================== -->
+  <div class="screen" id="s-ch6">
+    <div style="max-width:580px;width:100%;">
+      <div class="ch-label" style="color:#9c27b0;">Chapter 5</div>
+      <div class="ch-title" style="color:#6a1b9a;">Things That Make You… You 😄</div>
+      <div style="font-family:sans-serif;font-size:0.9rem;color:#888;margin-bottom:1rem;">Tap each card to reveal the truth</div>
+      <div class="you-cards">
+        <div class="you-card" onclick="flipCard(this)"><div class="you-front">Your PITTULU 😆</div><div class="you-back">God gifted child with great control over gas , which u claim to be your unique talent ..it is though</div></div>
+        <div class="you-card" onclick="flipCard(this)"><div class="you-front">Your CEO of unnecessary complications.</div><div class="you-back">Nothing is ever simple for you.Somehow every tiny task becomes a whole movie.But somehow...You always get the happy ending.</div></div>
+        <div class="you-card" onclick="flipCard(this)"><div class="you-front">Your Main Character Syndrome</div><div class="you-back">You are completely full of yourself. 😂 ante manaku oppadu vere vallu unte</div></div>
+        <div class="you-card" onclick="flipCard(this)"><div class="you-front">Your weirdest fear 😱</div><div class="you-back">I know u are scared of all those tiny weird scraetures but stop screaming ,I might die out of heart attack </div></div>
+        <div class="you-card" onclick="flipCard(this)"><div class="you-front">Your pink natural blush</div><div class="you-back">That pink natural blush you always flaunt and proud of is actually very cute and dreamy , I wish I had it too </div></div>
+        <div class="you-card" onclick="flipCard(this)"><div class="you-front">Your signature move 💃</div><div class="you-back">That one signature move you did in babai pelli is Iconic. Unrepeatable. Deeply you.So cute</div></div>
+      </div>
+      <button class="nav-btn nav-btn-pink" onclick="goTo(7);spawnHearts()">My dreams for you →</button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       SCREEN 7 — DREAMS (unchanged)
+  =========================================== -->
+  <div class="screen" id="s-ch7">
+    <div style="max-width:560px;width:100%;">
+      <div class="ch-label" style="color:#0277bd;">Chapter 6</div>
+      <div class="ch-title" style="color:#01579b;">My Wishes for You 🌎</div>
+      <div style="font-family:sans-serif;font-size:0.95rem;color:#555;margin-bottom:1rem;">I hope one day you…</div>
+      <ul class="dream-list">
+        <li class="dream-item"><span class="dream-heart">❤️</span><span>Travel the world and let it change you.</span></li>
+        <li class="dream-item"><span class="dream-heart">❤️</span><span>Build a home filled with warmth and laughter.</span></li>
+        <li class="dream-item"><span class="dream-heart">❤️</span><span>Laugh until your stomach hurts — often.</span></li>
+        <li class="dream-item"><span class="dream-heart">❤️</span><span>Find someone who loves you the way you deserve.</span></li>
+        <li class="dream-item"><span class="dream-heart">❤️</span><span>Never lose that beautiful smile of yours.</span></li>
+        <li class="dream-item"><span class="dream-heart">❤️</span><span>Stay healthy. Stay glowing. Stay you.</span></li>
+        <li class="dream-item"><span class="dream-heart">❤️</span><span>Know how deeply, completely, unconditionally loved you are.</span></li>
+      </ul>
+      <button class="nav-btn" style="color:#01579b;border-color:#01579b;" onclick="goTo(8);startLetter()">A letter just for you →</button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       SCREEN 8 — THE LETTER (unchanged)
+  =========================================== -->
+  <div class="screen" id="s-ch8">
+    <div class="letter-box">
+      <div class="ch-label" style="color:#9c27b0;">Chapter 7 — The Letter 💌</div>
+      <br>
+      <div id="letter-text"></div>
+      <div class="letter-sig" id="letter-sig" style="display:none;">With all my love, always. ❤️<br>— Your sibling</div>
+      <button class="nav-btn nav-btn-pink" id="letter-next-btn" style="display:none;" onclick="goTo(9)">One last wish →</button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       SCREEN 9 — FINALE (unchanged)
+  =========================================== -->
+  <div class="screen" id="s-ch9" style="background:#050510;position:relative;overflow:hidden;">
+    <canvas id="stars-canvas2"></canvas>
+    <div style="position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;gap:0.3rem;">
+      <div class="finale-line" id="f0" style="color:#c8aaff;font-size:1.8rem;">11:11</div>
+      <div class="finale-line dots" id="f1" style="color:#c8aaff88;font-size:2rem;">· · ·</div>
+      <div class="finale-line" id="f2">My wish has never changed.</div>
+      <div class="finale-line" id="f3" style="color:#f48fb1;">I just want you to live a long, healthy,</div>
+      <div class="finale-line" id="f4" style="color:#f48fb1;">peaceful, beautiful life.</div>
+      <div class="finale-line dots" id="f5" style="color:#ffffff44;">· · ·</div>
+      <div class="finale-line" id="f6">I'll always be your biggest supporter.</div>
+      <div class="finale-line" id="f7" style="color:#c8aaff;">You'll always be my baby.</div>
+      <div class="finale-line dots" id="f8" style="color:#ffffff44;">· · ·</div>
+      <div class="finale-line" id="f9" style="font-size:2rem;color:white;letter-spacing:0.1em;">Happy Birthday.</div>
+      <div class="finale-heart" id="f10">❤️</div>
+    </div>
+  </div>
+
+</div><!-- /#site -->
+
+<script>
+/* =============================================
+   SCREEN NAVIGATION SYSTEM
+============================================= */
+// Map screen index → element id
+const SCREENS = [
+  's-intro','s-ch2','s-ch3','s-ch4',
+  's-ch5','s-ch6','s-ch7','s-ch8','s-ch9'
+];
+
+let confessionsStarted = false;
+let letterStarted      = false;
+let finaleStarted      = false;
+
+/**
+ * Navigate to a numbered main screen (1-based).
+ * Fades out current, fades in next.
+ */
+function goTo(n) {
+  // Hide all screens and era pages
+  document.querySelectorAll('.screen').forEach(s => {
+    s.classList.remove('visible');
+    setTimeout(() => { if (!s.classList.contains('active')) return; s.classList.remove('active'); }, 400);
+  });
+  document.querySelectorAll('.era-page').forEach(p => {
+    p.classList.remove('visible');
+    setTimeout(() => p.classList.remove('active'), 400);
+  });
+
+  const id = SCREENS[n - 1];
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    el.classList.add('active');
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('visible')));
+    window.scrollTo(0, 0);
+  }, 420);
+
+  // Update progress bar (screens 1-9 map to 10%-100%)
+  const pct = Math.round(10 + (n - 1) * (90 / (SCREENS.length - 1)));
+  document.getElementById('pbar').style.width = Math.min(pct, 100) + '%';
+
+  // Trigger screen-specific logic once
+  if (n === 4 && !confessionsStarted) { confessionsStarted = true; setTimeout(startConfessions, 600); }
+  if (n === 8 && !letterStarted)      { letterStarted      = true; setTimeout(startLetter, 600); }
+  if (n === 9 && !finaleStarted)      { finaleStarted      = true; setTimeout(() => { drawStars('stars-canvas2'); startFinale(); }, 600); }
+}
+
+/* =============================================
+   ERA PAGE NAVIGATION
+============================================= */
+
+/**
+ * Open an era sub-page from Screen 3.
+ */
+function openEraPage(pageId) {
+  // Fade out screen 3
+  const s3 = document.getElementById('s-ch3');
+  s3.classList.remove('visible');
+  setTimeout(() => {
+    s3.classList.remove('active');
+    const page = document.getElementById(pageId);
+    page.classList.add('active');
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      page.classList.add('visible');
+      window.scrollTo(0, 0);
+      // Trigger scroll animations for gallery images
+      observeGalleryImages(page);
+    }));
+  }, 420);
+}
+
+/**
+ * Close an era sub-page and return to Screen 3.
+ */
+function closeEraPage(pageId) {
+  const page = document.getElementById(pageId);
+  page.classList.remove('visible');
+  setTimeout(() => {
+    page.classList.remove('active');
+    const s3 = document.getElementById('s-ch3');
+    s3.classList.add('active');
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      s3.classList.add('visible');
+      window.scrollTo(0, 0);
+    }));
+  }, 420);
+}
+
+/**
+ * Switch directly between two era sub-pages.
+ */
+function switchEraPage(fromId, toId) {
+  const from = document.getElementById(fromId);
+  from.classList.remove('visible');
+  setTimeout(() => {
+    from.classList.remove('active');
+    const to = document.getElementById(toId);
+    to.classList.add('active');
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      to.classList.add('visible');
+      window.scrollTo(0, 0);
+      observeGalleryImages(to);
+    }));
+  }, 420);
+}
+
+/**
+ * Close era-4 and move forward to Chapter 3 (confessions).
+ */
+function closeEraPageAndContinue(pageId) {
+  const page = document.getElementById(pageId);
+  page.classList.remove('visible');
+  setTimeout(() => {
+    page.classList.remove('active');
+    goTo(4); // proceed to confessions
+  }, 420);
+}
+
+/* =============================================
+   SCROLL-TRIGGERED GALLERY IMAGE ANIMATION
+============================================= */
+function observeGalleryImages(container) {
+  const imgs = container.querySelectorAll('.era-gallery-img');
+  if (!imgs.length) return;
+
+  // Reset state for re-entry
+  imgs.forEach(img => {
+    img.classList.remove('in-view');
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('in-view'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  imgs.forEach(img => observer.observe(img));
+}
+
+/* =============================================
+   LIGHTBOX
+============================================= */
+let lbImages  = []; // current gallery image srcs
+let lbIndex   = 0;
+
+/**
+ * Open lightbox for a named gallery at a given index.
+ * Gallery images are collected via [data-gallery] attribute.
+ */
+function openLightbox(galleryKey, index) {
+  const container = document.querySelector(`[data-gallery="${galleryKey}"]`);
+  if (!container) return;
+  lbImages = Array.from(container.querySelectorAll('.era-gallery-img')).map(i => i.src);
+  lbIndex  = index;
+  showLbImage();
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function lbStep(dir) {
+  lbIndex = (lbIndex + dir + lbImages.length) % lbImages.length;
+  showLbImage();
+}
+
+function showLbImage() {
+  document.getElementById('lb-img').src = lbImages[lbIndex];
+  document.getElementById('lb-counter').textContent = `${lbIndex + 1} / ${lbImages.length}`;
+}
+
+// Keyboard navigation for lightbox
+document.addEventListener('keydown', e => {
+  const lb = document.getElementById('lightbox');
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'ArrowRight') lbStep(1);
+  if (e.key === 'ArrowLeft')  lbStep(-1);
+  if (e.key === 'Escape')     closeLightbox();
+});
+
+/* =============================================
+   UTILITY FUNCTIONS (unchanged)
+============================================= */
+function toggleMem(el)  { el.classList.toggle('open'); }
+function flipCard(el)   { el.classList.toggle('flipped'); }
+
+/* =============================================
+   STAR CANVAS
+============================================= */
+function drawStars(canvasId) {
+  const c = document.getElementById(canvasId);
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  function resize() { c.width = window.innerWidth; c.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  const stars = Array.from({length: 150}, () => ({
+    x: Math.random(), y: Math.random(),
+    r: Math.random() * 1.5 + 0.3,
+    phase: Math.random() * Math.PI * 2
+  }));
+  function draw(t) {
+    ctx.clearRect(0, 0, c.width, c.height);
+    stars.forEach(s => {
+      const a = 0.3 + 0.7 * Math.abs(Math.sin(s.phase + t / 2000));
+      ctx.beginPath();
+      ctx.arc(s.x * c.width, s.y * c.height, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${a})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+}
+drawStars('stars-canvas');
+
+/* =============================================
+   CLOCK INTRO ANIMATION
+============================================= */
+let clockStep = 8;
+const clockEl = document.getElementById('clock-disp');
+setTimeout(() => { clockEl.style.opacity = '1'; }, 500);
+
+const clockTimer = setInterval(() => {
+  clockStep++;
+  clockEl.textContent = '11:' + (clockStep < 10 ? '0' : '') + clockStep;
+  if (clockStep === 11) {
+    clearInterval(clockTimer);
+    doShootingStar();
+    setTimeout(showIntroText, 1200);
+  }
+}, 800);
+
+function doShootingStar() {
+  const s = document.createElement('div');
+  s.style.cssText = 'position:absolute;width:4px;height:4px;background:white;border-radius:50%;box-shadow:0 0 8px 3px white;top:30%;left:5%;z-index:20;transition:transform 1.2s linear,opacity 1.2s;';
+  document.getElementById('s-intro').appendChild(s);
+  setTimeout(() => { s.style.transform = 'translate(90vw,20vh)'; s.style.opacity = '0'; }, 50);
+  setTimeout(() => s.remove(), 1400);
+}
+
+function showIntroText() {
+  const t1  = document.getElementById('intro-t1');
+  const t2  = document.getElementById('intro-t2');
+  const btn = document.getElementById('begin-btn');
+  t1.style.opacity = '1';  t1.style.transition  = 'opacity 1.5s';
+  setTimeout(() => { t2.style.opacity = '1';  t2.style.transition  = 'opacity 1.5s'; }, 1500);
+  setTimeout(() => { btn.style.opacity = '1'; btn.style.transition = 'opacity 1.5s'; }, 3000);
+}
+
+/* =============================================
+   BOOT — show screen 1 with fade
+============================================= */
+window.addEventListener('DOMContentLoaded', () => {
+  const intro = document.getElementById('s-intro');
+  intro.classList.add('active');
+  requestAnimationFrame(() => requestAnimationFrame(() => intro.classList.add('visible')));
+});
+
+/* =============================================
+   CONFESSIONS
+============================================= */
+function startConfessions() {
+
+    const lines = document.querySelectorAll("#confessions-box .confession-line");
+
+    lines.forEach((line, index) => {
+        setTimeout(() => {
+            line.classList.add("visible");
+        }, index * 900);
+    });
+
+}
+
+/* =============================================
+   LETTER TYPING
+============================================= */
+let typingInProgress = false;
+function startLetter() {
+
+    if (typingInProgress) return;
+    typingInProgress = true;
+
+    const text = `Priyaathi priyamaina manshaa❤️
+
+Happy birthday bangaaru talli , nuvvu prati roju navvutu ey baadha lekunda undali . Nee chuttu unna vallu andaru ninnu ishtapadaali 
+nuv nee jeevitham lo anukunnavanni saadinchali nee manasu lo eppudu daya , karuna undali 
+aa devudu eppudu neetho ne undali ide naa korika . Baaga pittu baaga thepu baaga tinu , baaga paduko , baaga pani chesi dabbulu sampaadinchu .
+Nee jeevitham ika nundi moodu puvvulu aaru kaayalu `;
+
+    const el = document.getElementById("letter-text");
+    const sig = document.getElementById("letter-sig");
+    const btn = document.getElementById("letter-next-btn");
+
+    el.textContent = "";
+
+    let i = 0;
+
+    function type() {
+        if (i < text.length) {
+            el.textContent += text.charAt(i);
+            i++;
+            setTimeout(type, 25);
+        } else {
+            typingInProgress = false;
+            sig.style.display = "block";
+            btn.style.display = "inline-block";
+        }
+    }
+
+    type();
+}
+
+/* =============================================
+   FINALE
+============================================= */
+function startFinale() {
+  ['f0','f1','f2','f3','f4','f5','f6','f7','f8','f9','f10'].forEach((id, i) => {
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('lit');
+    }, i * 1100);
+  });
+}
+
+/* =============================================
+   PARTICLES
+============================================= */
+function spawnHearts() {
+  for (let i = 0; i < 7; i++) {
+    setTimeout(() => {
+      const h = document.createElement('div');
+      h.className = 'float-heart';
+      h.textContent = ['❤️','💕','💗','💖','🌸','✨','💫'][Math.floor(Math.random() * 7)];
+      h.style.left = (5 + Math.random() * 90) + '%';
+      h.style.animationDuration = (3 + Math.random() * 2) + 's';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 5500);
+    }, i * 300);
+  }
+}
+
+function spawnPetals() {
+  for (let i = 0; i < 10; i++) {
+    setTimeout(() => {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.textContent = ['🌸','🌺','🌹','💐','🌷'][Math.floor(Math.random() * 5)];
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.animationDuration = (4 + Math.random() * 2) + 's';
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 7000);
+    }, i * 220);
+  }
+}
+</script>
+</body>
+</html>
